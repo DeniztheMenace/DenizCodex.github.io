@@ -33,6 +33,7 @@ $mimeTypes = @{
     ".jpg"  = "image/jpeg"
     ".jpeg" = "image/jpeg"
     ".gif"  = "image/gif"
+    ".webp" = "image/webp"
     ".svg"  = "image/svg+xml"
     ".ico"  = "image/x-icon"
     ".webm" = "video/webm"
@@ -55,6 +56,13 @@ while ($listener.IsListening) {
 
         $decodedPath = [System.Uri]::UnescapeDataString($rawUrl.TrimStart('/'))
         $filePath = [System.IO.Path]::Combine($root, $decodedPath)
+
+        # Folders open their index page; unknown pages open the app, like 404.html on GitHub Pages
+        if ([System.IO.Directory]::Exists($filePath)) {
+            $filePath = [System.IO.Path]::Combine($filePath, "index.html")
+        } elseif (-not [System.IO.File]::Exists($filePath) -and [System.IO.Path]::GetExtension($filePath) -eq "") {
+            $filePath = [System.IO.Path]::Combine($root, "index.html")
+        }
 
         if ([System.IO.File]::Exists($filePath)) {
             $ext = [System.IO.Path]::GetExtension($filePath).ToLower()

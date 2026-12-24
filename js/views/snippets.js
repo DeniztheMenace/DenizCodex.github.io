@@ -1,3 +1,6 @@
+import { articleUrl, categoryUrl } from '../lib/routes.js';
+import { sizeAttrs, cardSrc } from '../lib/media.js';
+
 /**
  * Snippets View Renderer
  * Manages the life moments gallery (photos and videos), interactive media lightbox,
@@ -7,6 +10,7 @@
 let activeLightboxSnippets = [];
 let currentLightboxIndex = 0;
 let lightboxKeyHandler = null;
+let lightboxOpener = null;
 
 /**
  * Initializes and manages the full-screen interactive media Lightbox
@@ -23,9 +27,11 @@ export function openSnippetLightbox(app, snippets, index = 0) {
     document.body.appendChild(lightbox);
   }
 
+  lightboxOpener = document.activeElement;
   updateLightboxContent(app);
   lightbox.classList.add('active');
   document.body.classList.add('lightbox-open');
+  document.getElementById('lightbox-close').focus();
 
   // Register keyboard shortcuts
   if (lightboxKeyHandler) {
@@ -55,6 +61,8 @@ export function closeSnippetLightbox() {
     lightbox.classList.remove('active');
   }
   document.body.classList.remove('lightbox-open');
+  if (lightboxOpener && lightboxOpener.isConnected) lightboxOpener.focus({ preventScroll: true });
+  lightboxOpener = null;
   if (lightboxKeyHandler) {
     window.removeEventListener('keydown', lightboxKeyHandler);
     lightboxKeyHandler = null;
@@ -76,14 +84,13 @@ function updateLightboxContent(app) {
 
   const isVideo = item.mediaType === 'video' || (item.media && item.media.type === 'video');
   const videoSrc = item.videoSrc || (item.media && item.media.src) || '';
-  const mediaImg = item.image || (item.media && item.media.src) || 'assets/parchment-texture.png';
+  const mediaImg = item.image || (item.media && item.media.src) || 'assets/parchment-texture.webp';
   const posterImg = item.image || (item.media && item.media.poster) || '';
 
   const mediaMarkup = isVideo
     ? `
       <div class="lightbox-video-frame">
         <video id="lightbox-active-video" controls autoplay playsinline loop poster="${posterImg}">
-          <source src="${videoSrc}" type="video/webm">
           <source src="${videoSrc}" type="video/mp4">
           Your browser does not support the video tag.
         </video>
@@ -112,7 +119,7 @@ function updateLightboxContent(app) {
           Moment ${currentLightboxIndex + 1} of ${activeLightboxSnippets.length}
         </div>
         <div class="lightbox-actions">
-          <a href="#/article/${item.id}" class="lightbox-entry-btn" id="lightbox-open-entry">
+          <a href="${articleUrl(item.id)}" class="lightbox-entry-btn" id="lightbox-open-entry">
             <i data-lucide="book-open"></i>
             <span>Full Story</span>
           </a>
@@ -217,7 +224,7 @@ export function renderSnippetsCategory(app, category, catArticles) {
     } else {
       cardsHtml = filteredArticles.map((art, idx) => {
         const isVideo = art.mediaType === 'video';
-        const cover = art.image || 'assets/parchment-texture.png';
+        const cover = art.image || 'assets/parchment-texture.webp';
         const badge = isVideo
           ? `<span class="snippet-media-badge video"><i data-lucide="play"></i> Video ${art.readTime || ''}</span>`
           : `<span class="snippet-media-badge photo"><i data-lucide="camera"></i> Photo</span>`;
@@ -229,7 +236,7 @@ export function renderSnippetsCategory(app, category, catArticles) {
         return `
           <div class="snippet-card" data-snippet-id="${art.id}" data-index="${idx}">
             <div class="snippet-card-media">
-              <img src="${cover}" alt="${art.title}" class="snippet-card-thumb" loading="lazy" decoding="async" />
+              <img src="${cardSrc(cover)}"${sizeAttrs(cover)} alt="" class="snippet-card-thumb" loading="lazy" decoding="async" />
               ${badge}
               ${isVideo ? '<div class="snippet-play-hover"><i data-lucide="play" class="play-hover-icon"></i></div>' : ''}
               <div class="snippet-overlay-gradient"></div>
@@ -239,13 +246,13 @@ export function renderSnippetsCategory(app, category, catArticles) {
               </div>
             </div>
             <div class="snippet-card-content">
-              <h3 class="snippet-card-title">${art.title}</h3>
+              <h3 class="snippet-card-title"><a href="${articleUrl(art.id)}">${art.title}</a></h3>
               <p class="snippet-card-summary">${art.summary}</p>
               <div class="snippet-card-footer">
                 <span class="snippet-action-btn">
                   <i data-lucide="${isVideo ? 'play' : 'maximize-2'}"></i> ${isVideo ? 'Watch' : 'View'}
                 </span>
-                <a href="#/article/${art.id}" class="snippet-story-link" onclick="event.stopPropagation()">
+                <a href="${articleUrl(art.id)}" class="snippet-story-link" aria-label="Story: ${art.title}">
                   Story <i data-lucide="arrow-right"></i>
                 </a>
               </div>
@@ -292,7 +299,9 @@ export function renderSnippetsCategory(app, category, catArticles) {
 
     // Attach click listeners to cards to open Lightbox
     container.querySelectorAll('.snippet-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.snippet-story-link') || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
         const id = card.getAttribute('data-snippet-id');
         const targetIndex = filteredArticles.findIndex(a => a.id === id);
         if (targetIndex !== -1) {
@@ -321,7 +330,7 @@ export function renderSnippetsCategory(app, category, catArticles) {
 }
 
 /**
- * Dedicated single-entry viewer when visiting #/article/<snippet-id>
+ * Dedicated single-entry viewer when visiting /article/<snippet-id>/
  */
 export function renderSnippet(app, article, targetScroll) {
   app.reader.clearReaderState();
@@ -333,13 +342,12 @@ export function renderSnippet(app, article, targetScroll) {
     const isVideo = article.mediaType === 'video' || (data.media && data.media.type === 'video');
     const videoSrc = article.videoSrc || (data.media && data.media.src) || '';
     const posterImg = article.image || (data.media && data.media.poster) || '';
-    const photoImg = article.image || (data.media && data.media.src) || 'assets/parchment-texture.png';
+    const photoImg = article.image || (data.media && data.media.src) || 'assets/parchment-texture.webp';
 
     const mediaStageHtml = isVideo
       ? `
         <div class="snippet-detail-theater video-theater">
-          <video controls playsinline loop poster="${posterImg}" class="snippet-detail-video">
-            <source src="${videoSrc}" type="video/webm">
+          <video controls playsinline loop preload="metadata" poster="${posterImg}" class="snippet-detail-video">
             <source src="${videoSrc}" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
@@ -405,7 +413,7 @@ export function renderSnippet(app, article, targetScroll) {
       <div class="snippet-detail-wrapper fade-in">
         <!-- Breadcrumb / Back Link -->
         <div class="snippet-back-bar">
-          <a href="#/category/snippets" class="snippet-back-link">
+          <a href="${categoryUrl('snippets')}" class="snippet-back-link">
             <i data-lucide="arrow-left"></i> Return to Snippets Gallery
           </a>
         </div>
@@ -468,7 +476,7 @@ export function renderSnippet(app, article, targetScroll) {
     return;
   }
 
-  container.innerHTML = `
+  if (!app.isPrebuilt()) container.innerHTML = `
     <div class="loading-state">
       Developing film archives...
     </div>
@@ -483,7 +491,7 @@ export function renderSnippet(app, article, targetScroll) {
       if (app.contentCache) {
         app.contentCache.set(article.contentFile, data);
       }
-      renderContent(data);
+      if (app.reader.activeArticleId === article.id) renderContent(data);
     })
     .catch(err => {
       console.error(err);
@@ -492,7 +500,7 @@ export function renderSnippet(app, article, targetScroll) {
           <i data-lucide="alert-triangle" style="width: 48px; height: 48px; color: var(--color-accent); margin-bottom: 15px; display: inline-block;"></i>
           <h2>Archive Unavailable</h2>
           <p style="margin-top: 10px; color: var(--color-text-muted);">${err.message}</p>
-          <a href="#/category/snippets" style="display:inline-block; margin-top:1rem; color:var(--color-gold);">← Return to Snippets Gallery</a>
+          <a href="${categoryUrl('snippets')}" style="display:inline-block; margin-top:1rem; color:var(--color-gold);">← Return to Snippets Gallery</a>
         </div>
       `;
       if (window.lucide) window.lucide.createIcons();

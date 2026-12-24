@@ -4,7 +4,7 @@ Zoals de naam al doet vermoeden, is 5G de directe opvolger van 4G. De ‘G’ st
 
 Het woord telecommunicatie is een samenvoeging van het Griekse *tèle* (ver) en het Latijnse *communicare* (delen of mededelen). In de basis draait het om één ding: informatie overbrengen van de ene naar de andere plek, zonder dat er fysiek iets of iemand hoeft te reizen. Vandaag de dag denken we bij telecommunicatie al snel aan de telefoon, radio, televisie en natuurlijk het internet. Maar de oudere vormen van communiceren op afstand waren net iets minder voor de hand liggend...
 
-![Misschien hebben we hier iets beter bereik…](assets/wireless-0g-bereik.png)
+![Misschien hebben we hier iets beter bereik…](assets/wireless-0g-bereik.webp)
 
 > *Let’s make a trip down memory lane.*
 
@@ -14,7 +14,7 @@ De term '0G' verwijst naar de draadloze communicatietechnieken uit de tijd ver v
 
 Toch duurde het nog tientallen jaren voordat de technologie een groter publiek bereikte. Bijna veertig jaar later was de autotelefoon populairder dan ooit. Deze loodzware telefoons werden vooral ingebouwd in personenauto's. De gigantische zendontvanger werd handig weggewerkt in de kofferbak, terwijl de hoorn met een krulsnoer binnen handbereik van de chauffeur werd gemonteerd.
 
-![Hallo, met John Johnson. 3 Big Mac’s en 5 milkshakes om op te halen. Ik ben er over 7 seconden.](assets/wireless-0g-autotelefoon.jpg)
+![Hallo, met John Johnson. 3 Big Mac’s en 5 milkshakes om op te halen. Ik ben er over 7 seconden.](assets/wireless-0g-autotelefoon.webp)
 
 ## 1G
 
@@ -28,7 +28,7 @@ Aan de randen overlappen deze cellen elkaar een beetje. Dat is een cruciaal truc
 
 Toch was deze eerste analoge standaard allesbehalve perfect. Het bereik hield vaak niet over en de geluidskwaliteit had regelmatig iets weg van een walkietalkie in een storm. Daarnaast was er wereldwijd totaal geen eenheid. Verschillende landen gebruikten compleet verschillende systemen op hun eigen frequenties. Het resultaat? Jouw peperdure mobiele telefoon veranderde zodra je de grens over ging in een nutteloze baksteen. Maar het allergrootste nadeel van 1G was de beveiliging, of beter gezegd: het complete gebrek daaraan. Omdat deze analoge gesprekken niet versleuteld waren, kon de buurman met een goedkope radioscanner, of zelfs een aangepaste FM-radio, moeiteloos live meeluisteren met je telefoongesprek. Je privacy was met 1G dus ver te zoeken.
 
-![De antihero van de jaren ’80: The third wheel man.](assets/wireless-1g-third-wheel.jpg)
+![De antihero van de jaren ’80: The third wheel man.](assets/wireless-1g-third-wheel.webp)
 
 ## 2G
 
@@ -38,7 +38,7 @@ Deze digitale transformatie ontketende een ware culturele revolutie. Het zorgde 
 
 Daarnaast had 2G nog een enorme troef in handen. Voor het eerst konden toestellen kleine datapakketjes (bits) met elkaar uitwisselen. Dit legde de basis voor een compleet nieuwe, wereldwijde manier van communiceren: de introductie van de SMS en later de MMS (met plaatjes). Dankzij stevige investeringen in de telecominfrastructuur konden er bovendien steeds hogere datasnelheden worden behaald, wat langzaam maar zeker de deuren opende voor het mobiele internet.
 
-![SMS’en: Het ontstaan van rudimentaire meme-rij?](assets/wireless-2g-sms-meme.jpg)
+![SMS’en: Het ontstaan van rudimentaire meme-rij?](assets/wireless-2g-sms-meme.webp)
 
 ## 3G
 
@@ -50,7 +50,7 @@ Die extra snelheid kwam precies op het juiste moment. Door de wereldwijde intern
 
 Deze enorme toename in bandbreedte opende de deuren voor compleet nieuwe, veeleisende toepassingen. Zonder 3G hadden we destijds niet kunnen videobellen, was het onmogelijk om soepel video's te streamen en hadden Voice-over IP (VoIP) diensten zoals Skype nooit zo'n vlucht genomen op onze mobieltjes. Kortom: 3G legde de onmisbare basis voor het moderne smartphone-tijdperk.
 
-![De aankondiging van iPhone 3G met 3G ondersteuning in 2008 door Steve Jobs.](assets/wireless-3g-steve-jobs.jpg)
+![De aankondiging van iPhone 3G met 3G ondersteuning in 2008 door Steve Jobs.](assets/wireless-3g-steve-jobs.webp)
 
 ## 4G
 
@@ -60,7 +60,7 @@ Toen je in de beginjaren voor het eerst dat magische '4G'-icoontje boven in je s
 
 Maar ondanks die creatieve naamgeving, bracht de sprong naar de vierde generatie mobiele netwerken ons *wél* naar een compleet nieuw niveau. 4G is de onzichtbare motor achter de moderne app-economie. Zonder 4G was haperingsvrij Netflix kijken in de trein ondenkbaar en had een dienst als Uber (die zwaar leunt op snelle, realtime locatiegegevens) nooit kunnen functioneren. Ook naadloos videobellen via FaceTime en het gebruik van zware Augmented Reality-apps zoals Snapchat en Pokémon GO hebben we volledig te danken aan de kracht van 4G.
 
-![Pictures speak louder than words. 4G carries data faster than 3G. Wait, this doesn’t really rhyme.](assets/wireless-4g-speed-comparison.jpg)
+![Pictures speak louder than words. 4G carries data faster than 3G. Wait, this doesn’t really rhyme.](assets/wireless-4g-speed-comparison.webp)
 
 ## 5G
 
@@ -72,7 +72,7 @@ Om de *échte* impact van 5G te begrijpen, is het belangrijk om eerst te kijken 
 
 Voor de productie- en energiesectoren is dit overigens niets nieuws. Daar wordt al jarenlang gewerkt met zogeheten machine-to-machine (M2M) communicatie, bijvoorbeeld voor slimme fabrieken die automatisch foutrapportages of onderhoudsmeldingen doorgeven. Maar ook in ons dagelijks leven rukt het IoT in razend tempo op. Denk aan de populaire wearables zoals de Fitbit die al je bewegingen registreert, of de explosieve groei van Smart Home-toepassingen. Van slimme videodeurbellen tot thermostaten die je vanaf je vakantieadres via je smartphone bedient. Waar analisten jaren geleden nog voorspelden dat we in 2020 de grens van zo'n twee miljard verbonden apparaten zouden aantikken, spreken we vandaag de dag al over tientallen miljarden slimme apparaten wereldwijd die non-stop data met elkaar delen.
 
-![Van jongs af aan willen communiceren met een koelkast.](assets/wireless-5g-fridge-iot.png)
+![Van jongs af aan willen communiceren met een koelkast.](assets/wireless-5g-fridge-iot.webp)
 
 Inmiddels wordt het Internet of Things op een veel grotere schaal toegepast: we bouwen er complete Smart Cities mee. In deze slimme steden worden IT en IoT ingezet om allerlei stedelijke processen te automatiseren en optimaliseren. Denk bijvoorbeeld aan afvalbeheer. Met slimme sensoren in vuilnisbakken die meten hoe vol ze zijn, kan software exact de meest efficiënte route uitrekenen voor de vuilniswagens. Dat scheelt bedrijven enorm veel tijd, brandstof en geld. Of neem een netwerk van sensoren dat continu de luchtkwaliteit in een stad meet; bewoners kunnen zo bij veel smog direct een waarschuwing (notificatie) op hun smartphone krijgen.
 
@@ -84,11 +84,11 @@ Deze prestaties zijn mogelijk doordat 5G gebruikmaakt van nieuwe delen van het r
 
 Tot 5G werden dit soort hoge frequenties nauwelijks gebruikt voor mobiele telecommunicatie, en wel om één belangrijke reden: het beperkte bereik. Deze hoge golven hebben last van sterke signaaldemping (*attenuation*). Ze verliezen snel hun kracht, absorberen in de lucht en worden makkelijk geblokkeerd door muren, bomen of zelfs zware regenval. De vuistregel is in feite heel simpel: hoe hoger de frequentie, hoe extremer de snelheden, maar hoe korter het bereik.
 
-![Het elektromagnetisch spectrum. Bron: Islands’ Sounder.](assets/wireless-5g-spectrum.jpg)
+![Het elektromagnetisch spectrum. Bron: Islands’ Sounder.](assets/wireless-5g-spectrum.webp)
 
 Om te compenseren voor het beperkte bereik hebben 5G-technologieën dichtere netwerken van kleinere cellen nodig, zoals femtocellen (kleine cellulaire basisstations met een laag zendvermogen). 5G cellen gebruiken een signaalverwerkingstechniek die beamforming wordt genoemd. Normaal gesproken spreidt het signaal zich vanuit een antenne in alle richtingen. Als er echter meerdere antennes dichtbij elkaar zijn, kan er interferentie optreden waardoor signalen worden verzwakt. Met beamforming kan een antenne met specifieke apparaten data uitwisselen, in plaats van dat er een ‘cirkel’ van signaal alle kanten op wordt verspreid. Door slim gebruik te maken van overlappende interferentiepunten kunnen signalen sneller en betrouwbaarder naar een ontvanger worden verzonden. Beamforming is voor 5G cruciaal omdat de frequenties die worden gebruikt in 5G-netwerken gevoeliger zijn voor interferentie en niet zo goed door obstakels als muren heen kunnen.
 
-![Voorbeeld van beamforming.](assets/wireless-5g-beamforming.png)
+![Voorbeeld van beamforming.](assets/wireless-5g-beamforming.webp)
 
 Maar de vernieuwingen stoppen niet bij frequenties. Naast slimme antennetechnieken (zoals het zogeheten beamforming), wordt ook network slicing dankzij 5G tot een ware kunst verheven. Dit is een netwerkarchitectuur waarbij virtuele 'plakjes' (slices) van één fysiek netwerk worden gecreëerd, speciaal op maat gemaakt voor verschillende IoT-toepassingen. Omdat niet elk apparaat dezelfde eisen stelt, kun je met network slicing de beschikbare capaciteit veel slimmer verdelen. Zo kun je levensreddende of bedrijfskritische toepassingen absolute voorrang geven. Een robotgeassisteerde chirurgische operatie die op afstand wordt uitgevoerd, krijgt dan bijvoorbeeld een eigen, streng beveiligde en supersnelle 'slice', volledig gescheiden van de verbinding waarover de artsen appen of bellen.
 
@@ -116,4 +116,4 @@ Die onwerkelijke capaciteit opent de deuren naar toepassingen die we nu nog als 
 
 Kortom: waar de vorige generaties ons steeds een beetje sneller met elkaar verbonden, wordt 6G niet zomaar een netwerk, maar het onzichtbare, intelligente zenuwstelsel van onze toekomst.
 
-![De toekomst van mobiele netwerken: 6G verbindt de fysieke en digitale wereld.](assets/wireless-6g-future.png)
+![De toekomst van mobiele netwerken: 6G verbindt de fysieke en digitale wereld.](assets/wireless-6g-future.webp)

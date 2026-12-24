@@ -4,6 +4,8 @@
  * scroll level restoration for bookmarks, and clean-up of article states.
  */
 
+import { scrollBehavior } from '../lib/media.js';
+
 export class Reader {
   constructor(app) {
     this.app = app;
@@ -19,7 +21,7 @@ export class Reader {
 
   init() {
     // Window scroll events for progress bar
-    window.addEventListener('scroll', () => this.handleScroll());
+    window.addEventListener('scroll', () => this.handleScroll(), { passive: true });
   }
 
   setupArticle(articleId, title, restorePercentage = null) {
@@ -64,7 +66,7 @@ export class Reader {
         const scrollToY = (percentage / 100) * scrollHeight;
         window.scrollTo({
           top: scrollToY,
-          behavior: 'smooth'
+          behavior: scrollBehavior()
         });
       }
     }, 150);

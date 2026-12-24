@@ -12,7 +12,7 @@ After the war, he would usually refuse to comment on his wartime actions. His ac
 
 ## The Crucible of the Winter War
 
-![Finnish ski patrol on alert in Northern Finland during the Winter War, January 1940.](assets/finnish-ski-patrol-lapland.jpg)
+![Finnish ski patrol on alert in Northern Finland during the Winter War, January 1940.](assets/finnish-ski-patrol-lapland.webp)
 
 This sentence could summarize the wartime effort of Finland during the Winter War. The Kremlin, fearing a potential Nazi offensive through Finland, had called for a land swap that would push the Finnish border away from Leningrad (now St. Petersburg). Finland declined and as a result, on November 30, 1939, nearly half a million Soviet troops stormed into Finland.
 

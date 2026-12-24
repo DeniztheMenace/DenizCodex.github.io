@@ -1,0 +1,248 @@
+{
+  "assets/4186-15119.webp": {
+    "w": 1240,
+    "h": 1280
+  },
+  "assets/Hoorn-Final.webp": {
+    "w": 1914,
+    "h": 1489,
+    "card": "assets/cards/Hoorn-Final.webp",
+    "hash": "4c585abd872f"
+  },
+  "assets/Muiderslot-Final.webp": {
+    "w": 1920,
+    "h": 1460,
+    "card": "assets/cards/Muiderslot-Final.webp",
+    "hash": "bb6dd2c6ed37"
+  },
+  "assets/anatolian-steppe.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/cards/anatolian-steppe.webp",
+    "hash": "4186f9b22412"
+  },
+  "assets/arabidopsis-halleri-hma4-hanikenne.webp": {
+    "w": 685,
+    "h": 590
+  },
+  "assets/arabidopsis-trichome-kupper.webp": {
+    "w": 509,
+    "h": 394
+  },
+  "assets/asik-veysel.webp": {
+    "w": 1200,
+    "h": 1200
+  },
+  "assets/benin-bronzes-british-museum.webp": {
+    "w": 1379,
+    "h": 916
+  },
+  "assets/bf109-cockpit.jpg": {
+    "w": 500,
+    "h": 499
+  },
+  "assets/bletchley-park-women.webp": {
+    "w": 500,
+    "h": 356
+  },
+  "assets/casparian-strip-nature-grebe.webp": {
+    "w": 685,
+    "h": 395
+  },
+  "assets/chem-arsenate-structure.webp": {
+    "w": 120,
+    "h": 106
+  },
+  "assets/chem-phosphate-structure.webp": {
+    "w": 250,
+    "h": 221
+  },
+  "assets/dendrochronology-fire-tree-rings.webp": {
+    "w": 340,
+    "h": 453
+  },
+  "assets/finnish-ski-patrol-lapland.webp": {
+    "w": 1280,
+    "h": 911,
+    "card": "assets/cards/finnish-ski-patrol-lapland.webp",
+    "hash": "28466c0d801b"
+  },
+  "assets/hayha.jpg": {
+    "w": 464,
+    "h": 661
+  },
+  "assets/inkwell-texture.webp": {
+    "w": 512,
+    "h": 512
+  },
+  "assets/parchment-texture.webp": {
+    "w": 512,
+    "h": 512
+  },
+  "assets/pteris-vittata-arsenic-pathways.webp": {
+    "w": 1078,
+    "h": 1054
+  },
+  "assets/pteris-vittata-ladder-fern.webp": {
+    "w": 330,
+    "h": 544
+  },
+  "assets/renault-steppe.webp": {
+    "w": 1280,
+    "h": 720
+  },
+  "assets/sisu-cover-hd.png": {
+    "w": 1024,
+    "h": 1024
+  },
+  "assets/spitfire-aoa-stall-diagram.webp": {
+    "w": 1130,
+    "h": 1119
+  },
+  "assets/spitfire-assembly-line.webp": {
+    "w": 1380,
+    "h": 865
+  },
+  "assets/spitfire-browning-machinegun-layout.webp": {
+    "w": 624,
+    "h": 450
+  },
+  "assets/spitfire-cockpit.webp": {
+    "w": 1379,
+    "h": 920
+  },
+  "assets/spitfire-disturbed-airflow.webp": {
+    "w": 738,
+    "h": 414
+  },
+  "assets/spitfire-downwash-cessna.webp": {
+    "w": 564,
+    "h": 452
+  },
+  "assets/spitfire-duxford.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/cards/spitfire-duxford.webp",
+    "hash": "25d394d766f1"
+  },
+  "assets/spitfire-elliptical-wing-view.webp": {
+    "w": 1024,
+    "h": 755
+  },
+  "assets/spitfire-guncam.mp4": {
+    "w": 720,
+    "h": 540
+  },
+  "assets/spitfire-hurricane-duxford.webp": {
+    "w": 1379,
+    "h": 920
+  },
+  "assets/spitfire-induced-drag-diagram.webp": {
+    "w": 413,
+    "h": 211
+  },
+  "assets/spitfire-merlin-engine.webp": {
+    "w": 1377,
+    "h": 886
+  },
+  "assets/spitfire-pr-blue.webp": {
+    "w": 800,
+    "h": 533
+  },
+  "assets/spitfire-washout-visualisation.webp": {
+    "w": 600,
+    "h": 400
+  },
+  "assets/telecom-tower-sunset.webp": {
+    "w": 1200,
+    "h": 800,
+    "card": "assets/cards/telecom-tower-sunset.webp",
+    "hash": "f9f11042d0c8"
+  },
+  "assets/the-80s-are-waiting-poster.webp": {
+    "w": 1920,
+    "h": 1080,
+    "card": "assets/cards/the-80s-are-waiting-poster.webp",
+    "hash": "1effb9ff3e10"
+  },
+  "assets/the-80s-are-waiting.mp4": {
+    "w": 1920,
+    "h": 1080
+  },
+  "assets/vintage-typewriter-code.webp": {
+    "w": 1200,
+    "h": 1800,
+    "card": "assets/cards/vintage-typewriter-code.webp",
+    "hash": "956abaeebbd4"
+  },
+  "assets/w139-20-23c-50rh-aram-lee.webp": {
+    "w": 1600,
+    "h": 1200
+  },
+  "assets/w139-atmospheric-witnessing.mp4": {
+    "w": 1024,
+    "h": 576
+  },
+  "assets/w139-lady-white-blood-napattaloong.webp": {
+    "w": 1200,
+    "h": 1600
+  },
+  "assets/w139-mining-the-sky.webp": {
+    "w": 1600,
+    "h": 1200
+  },
+  "assets/w139-nature-of-remembering-poster.webp": {
+    "w": 1380,
+    "h": 1853,
+    "card": "assets/cards/w139-nature-of-remembering-poster.webp",
+    "hash": "725590cd9984"
+  },
+  "assets/w139-plum-road-tea-dream-baidoo.webp": {
+    "w": 1600,
+    "h": 1200
+  },
+  "assets/wireless-0g-autotelefoon.webp": {
+    "w": 605,
+    "h": 341
+  },
+  "assets/wireless-0g-bereik.webp": {
+    "w": 323,
+    "h": 484
+  },
+  "assets/wireless-1g-cellular-network.png": {
+    "w": 384,
+    "h": 310
+  },
+  "assets/wireless-1g-third-wheel.webp": {
+    "w": 420,
+    "h": 600
+  },
+  "assets/wireless-2g-sms-meme.webp": {
+    "w": 527,
+    "h": 395
+  },
+  "assets/wireless-3g-steve-jobs.webp": {
+    "w": 835,
+    "h": 720
+  },
+  "assets/wireless-4g-speed-comparison.webp": {
+    "w": 542,
+    "h": 427
+  },
+  "assets/wireless-5g-beamforming.webp": {
+    "w": 1000,
+    "h": 623
+  },
+  "assets/wireless-5g-fridge-iot.webp": {
+    "w": 1024,
+    "h": 972
+  },
+  "assets/wireless-5g-spectrum.webp": {
+    "w": 547,
+    "h": 308
+  },
+  "assets/wireless-6g-future.webp": {
+    "w": 560,
+    "h": 474
+  }
+}

@@ -1,3 +1,20 @@
+import { articleUrl, categoryUrl } from '../lib/routes.js';
+
+// Garamond is part of the page; the other typefaces load when a visitor picks them
+const EXTRA_FONTS = {
+  newsreader: 'Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400',
+  lora: 'Lora:ital,wght@0,400;0,500;0,600;1,400;1,500'
+};
+
+function loadFont(name) {
+  if (!EXTRA_FONTS[name] || document.getElementById(`font-${name}`)) return;
+  const link = document.createElement('link');
+  link.id = `font-${name}`;
+  link.rel = 'stylesheet';
+  link.href = `https://fonts.googleapis.com/css2?family=${EXTRA_FONTS[name]}&display=swap`;
+  document.head.appendChild(link);
+}
+
 /**
  * Sticky Header Component
  * Controls categories navigation menu, search events, dropdown panels (bookmarks & settings),
@@ -180,6 +197,7 @@ export class Header {
     if (this.fontLoraBtn) this.fontLoraBtn.classList.remove('active');
 
     const selected = ['newsreader', 'garamond', 'lora'].includes(font) ? font : 'garamond';
+    loadFont(selected);
     document.body.classList.add(`font-${selected}`);
     if (selected === 'garamond' && this.fontGaramondBtn) this.fontGaramondBtn.classList.add('active');
     else if (selected === 'lora' && this.fontLoraBtn) this.fontLoraBtn.classList.add('active');
@@ -270,7 +288,7 @@ export class Header {
       }
       
       const a = document.createElement('a');
-      a.href = `#/category/${cat.id}`;
+      a.href = categoryUrl(cat.id);
       a.innerHTML = `<span>${cat.name}</span>`;
       li.appendChild(a);
       this.navEl.appendChild(li);
@@ -282,7 +300,7 @@ export class Header {
           mLi.className = 'active';
         }
         const mA = document.createElement('a');
-        mA.href = `#/category/${cat.id}`;
+        mA.href = categoryUrl(cat.id);
         mA.className = 'mobile-nav-link';
         mA.innerHTML = `
           <i data-lucide="${cat.icon || 'book-open'}" class="mobile-nav-icon"></i>
@@ -357,13 +375,14 @@ export class Header {
       a.className = 'bookmark-link';
       a.innerText = b.title;
       a.title = `Saved on ${b.date} (${Math.round(b.scrollPercent)}% read)`;
+      a.href = `${articleUrl(b.articleId)}?scroll=${b.scrollPercent}`;
       a.addEventListener('click', () => {
-        window.location.hash = `#/article/${b.articleId}?scroll=${b.scrollPercent}`;
         this.bookmarksDropdown.classList.add('hidden');
       });
       
       const removeBtn = document.createElement('button');
       removeBtn.className = 'remove-bookmark-btn';
+      removeBtn.setAttribute('aria-label', `Remove bookmark: ${b.title}`);
       removeBtn.innerHTML = '<i data-lucide="trash-2" style="width: 13px; height: 13px;"></i>';
       removeBtn.addEventListener('click', (e) => {
         e.stopPropagation();

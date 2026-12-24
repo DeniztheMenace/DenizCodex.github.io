@@ -15,9 +15,9 @@
   --bg-desk: #dfe4db;
   --bg-desk-gradient: linear-gradient(180deg, #e4e9e0 0%, #d8ded4 100%);
   --bg-header: rgba(235, 240, 233, 0.94);
-  --bg-header-image: url('assets/parchment-texture.png');
+  --bg-header-image: url('assets/parchment-texture.webp');
   --bg-page: #e8ebe4;
-  --bg-page-image: url('assets/parchment-texture.png');
+  --bg-page-image: url('assets/parchment-texture.webp');
   --bg-card: rgba(224, 230, 221, 0.75);
 
   --color-text: #242e28;
@@ -46,9 +46,9 @@ body.inkwell-theme {
   --bg-desk: #0e1117;
   --bg-desk-gradient: radial-gradient(circle at 50% 30%, #151821 0%, #0a0c10 100%);
   --bg-header: rgba(18, 21, 28, 0.94);
-  --bg-header-image: url('assets/inkwell-texture.png');
+  --bg-header-image: url('assets/inkwell-texture.webp');
   --bg-page: #13151c;
-  --bg-page-image: url('assets/inkwell-texture.png');
+  --bg-page-image: url('assets/inkwell-texture.webp');
   --bg-card: rgba(22, 26, 35, 0.65);
 
   --color-text: #ded9cd;
@@ -68,9 +68,9 @@ body.espresso-theme {
   --bg-desk: #120e0d;
   --bg-desk-gradient: radial-gradient(circle at 50% 30%, #201917 0%, #0d0a09 100%);
   --bg-header: rgba(24, 19, 17, 0.94);
-  --bg-header-image: url('assets/inkwell-texture.png');
+  --bg-header-image: url('assets/inkwell-texture.webp');
   --bg-page: #1b1513;
-  --bg-page-image: url('assets/inkwell-texture.png');
+  --bg-page-image: url('assets/inkwell-texture.webp');
   --bg-card: rgba(38, 30, 27, 0.65);
 
   --color-text: #eae0d5;
@@ -3487,5 +3487,51 @@ body.lightbox-open {
 
   .lightbox-summary {
     font-size: 0.95rem;
+  }
+}
+/* ==========================================================================
+   LINK CARDS, KEYBOARD FOCUS & REDUCED MOTION
+   ========================================================================== */
+a.activity-card,
+a.chapter-card-compact,
+a.snippet-stream-card,
+.snippet-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+.image-hotspot:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+/* Timeline previews also open with the keyboard */
+.tl-point:focus-within .tl-preview-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* Links must be focusable while the preview is still invisible */
+.tl-preview-card {
+  visibility: visible;
+}
+
+/* Prebuilt pages already show the text, so the app replaces it without an effect */
+.prebuilt .fade-in {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

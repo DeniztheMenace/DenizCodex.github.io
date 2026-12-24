@@ -1,5 +1,5 @@
 In the wind-swept steppes of Central Anatolia, the landscape is famously austere. I have many memories as a child walking through these barren hills. Yet out of this place emerged, in my perspective, one of the world's most radically compassionate ethical traditions: radical benevolence.
-![The wind-swept steppes of Central Anatolia.](assets/anatolian-steppe.jpg)
+![The wind-swept steppes of Central Anatolia.](assets/anatolian-steppe.webp)
 
 In Anatolian folk poetry and music, carried by roving *aşıks* (troubadours), and the musicians of my hometown, benevolence (*ihsan* and *merhamet*) could be perhaps be considered the ultimate antidote to human cruelty. It is built on a simple premise, to retaliate against malice is to let malice govern your soul.
 
@@ -20,11 +20,11 @@ Aşık Veysel, blinded by smallpox in childhood, wrote of the earth and humanity
 > *They would share one apple a thousand ways*
 > *If the ego were not greedy.*
 
-![Aşık Veysel, legendary Anatolian troubadour.](assets/asik-veysel.jpg#small)
+![Aşık Veysel, legendary Anatolian troubadour.](assets/asik-veysel.webp#small)
 
 In Central Anatolia, poetry and philosophy were never locked away in scholastic books. The reverence for the heart was broadcast across the steppe through the wood and wire of the *bağlama* (*saz*). Whether in the satirical verses of Seyrani or the *bozlak* laments of modern times, music was a ritual of unburdening and teaching that the highest courage is remaining soft in a world that demands you harden.
 
-![My earliest memories are from driving through Anatolian steppes with my grandfather in his Renault 12, listening to saz music. Picture from a movie (we didn't really have cameras back then!)](assets/renault-steppe.jpg)
+![My earliest memories are from driving through Anatolian steppes with my grandfather in his Renault 12, listening to saz music. Picture from a movie (we didn't really have cameras back then!)](assets/renault-steppe.webp)
 
 There are parallels to be drawn to other cultures. Think of the Christian Kenosis (self-emptying love) from classical Greek philosophy and Christian theology, which states unconditional, sacrificial love that asks for nothing in return and is extended equally to friend and enemy. Or Ubuntu (Southern African humanism) which is often translated as "I am because we are" (Umuntu ngumuntu ngabantu - "a person is a person through other persons"). It asserts that human dignity is communal; to dehumanize or harm someone else is to automatically strip yourself of your own humanity. Satyagraha (Gandhian "Truth-Force") is another one, often mistaken for passive resistance, but Gandhi defined it as active, militant love. Its premise is that you defeat an unjust system not by inflicting suffering on the oppressor, but by inviting suffering upon yourself until the oppressor's conscience breaks. Gandhi believed that unretaliated suffering has a power to convert the oppressor’s moral compass, much like Âşık Paşa wishing sugar for the one who served him poison.
 

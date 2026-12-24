@@ -1,3 +1,6 @@
+import './lib/icons.js';
+import { articleUrl, categoryUrl, legacyHashToPath, parsePath, HOME_TITLE, SITE } from './lib/routes.js';
+import { setMedia, sizeAttrs, cardSrc, scrollBehavior } from './lib/media.js';
 import { Header } from './components/header.js';
 import { Reader } from './components/reader.js';
 import { renderThinkTank } from './views/thinktank.js';
@@ -7,11 +10,11 @@ import { renderSnippetsCategory, renderSnippet, openSnippetLightbox } from './vi
 /**
  * Helper to render an article card consistently across landing, category, and search views
  */
-function renderArticleCard(art, categories) {
+function renderArticleCard(art, categories, index = 99) {
   const category = categories.find(c => c.id === art.category);
   const catName = category ? category.name : 'Entry';
   const catIcon = category ? (category.icon || 'book-open') : 'feather';
-  const coverImage = art.image || 'assets/parchment-texture.png';
+  const coverImage = art.image || 'assets/parchment-texture.webp';
 
   let readTimeBadge = '';
   if (art.category === 'snippets') {
@@ -35,9 +38,9 @@ function renderArticleCard(art, categories) {
   }
 
   return `
-    <div class="activity-card" onclick="window.location.hash='#/article/${art.id}'">
+    <a class="activity-card" href="${articleUrl(art.id)}">
       <div class="activity-card-media">
-        <img src="${coverImage}" alt="${art.title}" class="activity-card-thumb" loading="lazy" decoding="async" />
+        <img src="${cardSrc(coverImage)}"${sizeAttrs(coverImage)} alt="" class="activity-card-thumb" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async" />
         ${readTimeBadge}
       </div>
       <div class="activity-card-content">
@@ -57,7 +60,7 @@ function renderArticleCard(art, categories) {
           <span class="card-footer-link">${actionLabel} <i data-lucide="arrow-right" class="card-arrow-icon"></i></span>
         </div>
       </div>
-    </div>
+    </a>
   `;
 }
 
@@ -72,14 +75,16 @@ class CodexApp {
     this.reader = new Reader(this);
 
     this.searchQuery = '';
+    this.currentPath = null;
     this.init();
   }
 
   async init() {
     try {
-      const [categoriesRes, articlesRes] = await Promise.all([
+      const [categoriesRes, articlesRes, mediaRes] = await Promise.all([
         fetch('data/categories.json'),
-        fetch('data/articles.json')
+        fetch('data/articles.json'),
+        fetch('data/media.json').catch(() => null)
       ]);
 
       if (!categoriesRes.ok || !articlesRes.ok) {
@@ -88,8 +93,11 @@ class CodexApp {
 
       this.categories = await categoriesRes.json();
       this.articles = await articlesRes.json();
+      // Sizes only prevent layout shifts, so the site still works without them
+      if (mediaRes && mediaRes.ok) setMedia(await mediaRes.json());
 
-      window.addEventListener('hashchange', () => this.handleRoute());
+      window.addEventListener('popstate', () => this.handleRoute());
+      document.addEventListener('click', (e) => this.handleLinkClick(e));
       this.handleRoute();
       if (window.lucide) {
         window.lucide.createIcons();
@@ -105,47 +113,68 @@ class CodexApp {
     }
   }
 
-  handleRoute() {
-    const hash = window.location.hash || '#/';
+  /** Opens links to entries and chapters without a full page load. */
+  handleLinkClick(e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download') || link.origin !== window.location.origin) return;
+    if (link.pathname !== '/' && parsePath(link.pathname).type === 'home') return;
 
-    // If it's an in-page footnote/anchor (e.g. #fn-1, #fnref-1), scroll smoothly and do NOT revert route
-    if (!hash.startsWith('#/') && hash.length > 1) {
+    e.preventDefault();
+    this.navigate(link.pathname + link.search);
+  }
+
+  navigate(path) {
+    if (path !== window.location.pathname + window.location.search) {
+      history.pushState(null, '', path);
+    }
+    this.handleRoute();
+  }
+
+  /** Keeps language and canonical link in step with the visible page. */
+  setPageInfo(title, path, lang = 'en') {
+    document.title = title;
+    document.documentElement.lang = lang;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = SITE + path;
+  }
+
+  handleRoute() {
+    // Links from before the site had real paths (#/article/...) keep working
+    const legacyPath = legacyHashToPath(window.location.hash);
+    if (legacyPath) history.replaceState(null, '', legacyPath);
+
+    const { pathname, hash } = window.location;
+
+    // In-page footnote/anchor on the entry that is already open: scroll, do NOT render again
+    if (hash.length > 1 && pathname === this.currentPath) {
       const targetId = hash.substring(1);
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
         targetEl.classList.add('footnote-target-highlight');
         setTimeout(() => targetEl.classList.remove('footnote-target-highlight'), 2000);
       }
       return;
     }
 
+    // The first render replaces identical prebuilt content, so it should not fade in
+    this.reader.pageContentEl.classList.toggle('prebuilt', this.currentPath === null && this.isPrebuilt());
+    this.currentPath = pathname;
+
     document.getElementById('search-input').value = '';
+    document.getElementById('mobile-search-input').value = '';
     this.searchQuery = '';
 
-    const categoryMatch = hash.match(/^#\/category\/([^?]+)/);
-    const articleMatch = hash.match(/^#\/article\/([^?]+)/);
+    const { type, id } = parsePath(pathname);
 
-    const queryParams = {};
-    const urlParts = hash.split('?');
-    if (urlParts.length > 1) {
-      const pairs = urlParts[1].split('&');
-      pairs.forEach(p => {
-        const [k, v] = p.split('=');
-        queryParams[k] = v;
-      });
-    }
+    if (type === 'category') {
+      this.showCategory(id);
+      this.header.renderCategories(this.categories, id);
+    } else if (type === 'article') {
+      this.showArticle(id, new URLSearchParams(window.location.search).get('scroll'));
 
-    if (categoryMatch) {
-      const categoryId = categoryMatch[1];
-      this.showCategory(categoryId);
-      this.header.renderCategories(this.categories, categoryId);
-    } else if (articleMatch) {
-      const articleId = articleMatch[1];
-      const scrollPercent = queryParams['scroll'] || null;
-      this.showArticle(articleId, scrollPercent);
-
-      const article = this.articles.find(a => a.id === articleId);
+      const article = this.articles.find(a => a.id === id);
       this.header.renderCategories(this.categories, article ? article.category : null);
     } else {
       this.showLanding();
@@ -153,8 +182,13 @@ class CodexApp {
     }
   }
 
+  /** True while the content written by scripts/build.mjs is still on screen. */
+  isPrebuilt() {
+    return Boolean(this.reader.pageContentEl.querySelector('[data-prebuilt]'));
+  }
+
   showLanding() {
-    document.title = 'Deniz Codex | Deniz Seyfeli - Personal Thinktank & Archives';
+    this.setPageInfo(HOME_TITLE, '/');
     this.reader.clearReaderState();
     const container = this.reader.pageContentEl;
 
@@ -163,7 +197,7 @@ class CodexApp {
       .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
       .slice(0, 6);
 
-    const activityHtml = recentArticles.map(art => renderArticleCard(art, this.categories)).join('');
+    const activityHtml = recentArticles.map((art, i) => renderArticleCard(art, this.categories, i)).join('');
 
     // 2. Compile Moments & Snippets Stream
     const snippetArticles = this.articles.filter(a => a.category === 'snippets');
@@ -171,11 +205,11 @@ class CodexApp {
     if (snippetArticles.length > 0) {
       const streamCards = snippetArticles.map((snip, idx) => {
         const isVid = snip.mediaType === 'video';
-        const cover = snip.image || 'assets/parchment-texture.png';
+        const cover = snip.image || 'assets/parchment-texture.webp';
         return `
-          <div class="snippet-stream-card" data-snippet-id="${snip.id}" data-index="${idx}">
+          <a class="snippet-stream-card" href="${articleUrl(snip.id)}" data-snippet-id="${snip.id}" data-index="${idx}">
             <div class="snippet-stream-media">
-              <img src="${cover}" alt="${snip.title}" class="snippet-stream-thumb" loading="lazy" decoding="async" />
+              <img src="${cardSrc(cover)}"${sizeAttrs(cover)} alt="" class="snippet-stream-thumb" loading="lazy" decoding="async" />
               <div class="snippet-stream-badge ${isVid ? 'video' : 'photo'}">
                 <i data-lucide="${isVid ? 'play' : 'camera'}"></i>
                 <span>${isVid ? (snip.readTime || 'Video') : 'Photo'}</span>
@@ -190,7 +224,7 @@ class CodexApp {
               <h4 class="snippet-stream-title">${snip.title}</h4>
               <p class="snippet-stream-desc">${snip.summary}</p>
             </div>
-          </div>
+          </a>
         `;
       }).join('');
 
@@ -198,7 +232,7 @@ class CodexApp {
         <section class="landing-section fade-in" style="margin-top: 3.5rem;">
           <div class="section-header-flex">
             <h2 class="section-title"><i data-lucide="film"></i> Moments & Snippets</h2>
-            <a href="#/category/snippets" class="section-header-link">
+            <a href="${categoryUrl('snippets')}" class="section-header-link">
               <span>View All Moments</span>
               <i data-lucide="arrow-right"></i>
             </a>
@@ -221,7 +255,7 @@ class CodexApp {
       const vol = romanNumerals[idx] || (idx + 1);
 
       chaptersHtml += `
-        <div class="chapter-card-compact" onclick="window.location.hash='#/category/${cat.id}'">
+        <a class="chapter-card-compact" href="${categoryUrl(cat.id)}">
           <div class="chapter-compact-icon">
             <i data-lucide="${cat.icon || 'book-open'}"></i>
           </div>
@@ -236,7 +270,7 @@ class CodexApp {
           <div class="chapter-compact-arrow">
             <i data-lucide="arrow-right"></i>
           </div>
-        </div>
+        </a>
       `;
     });
 
@@ -265,7 +299,9 @@ class CodexApp {
 
     // Attach click listeners to snippets stream cards to open Lightbox
     container.querySelectorAll('.snippet-stream-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // Open the entry in a new tab
+        e.preventDefault();
         const id = card.getAttribute('data-snippet-id');
         const targetIndex = snippetArticles.findIndex(a => a.id === id);
         if (targetIndex !== -1) {
@@ -288,7 +324,7 @@ class CodexApp {
       return;
     }
 
-    document.title = `${category.name} | Deniz Codex - Deniz Seyfeli`;
+    this.setPageInfo(`${category.name} | Deniz Codex - Deniz Seyfeli`, categoryUrl(category.id));
 
     const container = this.reader.pageContentEl;
     const catArticles = this.articles
@@ -321,7 +357,7 @@ class CodexApp {
           : '';
 
         const rowsHtml = arts.map(art => `
-          <a href="#/article/${art.id}" class="tl-preview-row" onclick="event.stopPropagation()">
+          <a href="${articleUrl(art.id)}" class="tl-preview-row">
             <span class="tl-preview-row-title">${art.title}</span>
             <span class="tl-preview-row-meta">${art.date}</span>
           </a>
@@ -374,7 +410,7 @@ class CodexApp {
         if (links.length === 1) {
           el.addEventListener('click', (e) => {
             if (!e.target.closest('.tl-preview-row')) {
-              window.location.hash = links[0].getAttribute('href');
+              this.navigate(links[0].getAttribute('href'));
             }
           });
         } else if (links.length > 1) {
@@ -400,7 +436,7 @@ class CodexApp {
           <p>Nothing here yet - entries will appear as they are written.</p>
         </div>`;
     } else {
-      listHtml = catArticles.map(art => renderArticleCard(art, this.categories)).join('');
+      listHtml = catArticles.map((art, i) => renderArticleCard(art, this.categories, i)).join('');
     }
 
     container.innerHTML = `
@@ -431,7 +467,7 @@ class CodexApp {
       return;
     }
 
-    document.title = `${article.title} | Deniz Codex - Deniz Seyfeli`;
+    this.setPageInfo(`${article.title} | Deniz Codex - Deniz Seyfeli`, articleUrl(article.id), article.lang);
 
     if (article.category === 'historic-splice') {
       renderHistoricSplice(this, article, scrollPercent);
@@ -449,6 +485,9 @@ class CodexApp {
       return;
     }
 
+    // Clears the footnote shortcut, so leaving search renders the page again
+    this.currentPath = '';
+    this.reader.pageContentEl.classList.remove('prebuilt');
     document.title = `Search: "${query}" | Deniz Codex - Deniz Seyfeli`;
 
     const matches = this.articles.filter(a =>
