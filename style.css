@@ -748,6 +748,7 @@ body.espresso-theme .theme-btn {
 
 body.font-newsreader {
   --font-reading: 'Newsreader', Georgia, serif;
+  --font-body: 'Newsreader', Georgia, serif;
 }
 
 body.font-garamond {
@@ -756,6 +757,7 @@ body.font-garamond {
 
 body.font-lora {
   --font-reading: 'Lora', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
 }
 
 .font-controls {
@@ -2328,6 +2330,21 @@ body.espresso-theme .article-sidenote {
 
   .mobile-search-btn {
     display: flex !important;
+  }
+
+  /* Anchor panels to the header so they stay inside the screen */
+  .utility-dropdown-wrapper {
+    position: static;
+  }
+
+  .dropdown-panel {
+    top: calc(var(--header-height) + 4px);
+    right: 0.75rem;
+  }
+
+  /* Below 16px, iOS zooms the page when the input gets focus */
+  .mobile-search-box input {
+    font-size: 16px;
   }
 
   .mobile-menu-btn {
