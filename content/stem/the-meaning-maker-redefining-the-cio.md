@@ -16,7 +16,7 @@ As detailed in historical analyses of intelligence operations (Black & Brunt, 20
 - **Exploitation**: Strategically determining how to act on this intelligence without alerting the enemy that their codes were compromised.
 - **Indexation**: Cross-referencing millions of physical index cards to map vast networks and identify patterns (e.g., linking a specific German officer to a tank division's movements).
 
-![Women working at Bletchley Park. About 7,500 of them worked at Bletchley Park, constituting about 75% of the workforce.](assets/bletchley-park-women.jpg)
+![Women working at Bletchley Park. About 7,500 of them worked at Bletchley Park, constituting about 75% of the workforce.](assets/bletchley-park-women.webp)
 
 To survive the sheer volume and growing complexity of the war's data, the GC&CS could not rely on manual translation alone. They had to architect scalable systems, and transition from human indexers to sophisticated organizational structures and, ultimately, early mechanical computers.
 

@@ -1,20 +1,20 @@
 The Spitfire. There is a striking elegance to this bird that defies its grim purpose as a weapon of war. When we move past the superficiality of its looks, we can admire what the Spitfire meant for the UK and Europe during the Second World War. The Spitfire was a mechanical prerequisite for Victory in Europe, and its engineering traits influenced the strategic timeline of the Western Front, which for the Allies shifted from a posture of desperate survival in 1940 to continental dominance by 1945.
 
-![Supermarine Spitfire Vc Trop (JG89I) in Imperial War Museum Duxford.](assets/spitfire-duxford.jpg#medium)
+![Supermarine Spitfire Vc Trop (JG89I) in Imperial War Museum Duxford.](assets/spitfire-duxford.webp#medium)
 
 While the Spitfire is often credited by the public with single-handedly winning the Battle of Britain, its actual battlefield role was highly specialized. The RAF operated on a deliberate tactical doctrine that divided the labor between the Spitfire and the more numerous Hawker Hurricane. The Hawker Hurricane was the RAF’s true workhorse, accounting for roughly 58% of downed enemy aircraft during the Battle of Britain. It was mainly tasked with intercepting heavy Luftwaffe bombers, relying on its ruggedness, stability as a gun platform, and numerical availability. In contrast, the Supermarine Spitfire was deployed to hunt Luftwaffe escort fighters, utilizing its speed, high-altitude capabilities, and superior agility.
 
-![Supermarine Spitfire MK.Ia N3200 and Hawker Hurricane 1 'R4118 G-HUPW side by side on the hills of East Anglia, Duxford.](assets/spitfire-hurricane-duxford.jpg#medium)
+![Supermarine Spitfire MK.Ia N3200 and Hawker Hurricane 1 'R4118 G-HUPW side by side on the hills of East Anglia, Duxford.](assets/spitfire-hurricane-duxford.webp#medium)
 
 This early success turned the aircraft into a massive psychological asset. Across the English Channel, the aircraft cultivated what became known as 'Spitfire Snobbery' among the Luftwaffe. Downed German pilots routinely claimed they were bested by a Spitfire, even when shot down by a Hurricane, because it was considered far less embarrassing to fall to the RAF's premier fighter.
 
-![Gun camera footage of Supermarine Spitfire strafing a Messerschmitt Bf 109.](assets/spitfire-guncam.gif#medium)
+![Gun camera footage of Supermarine Spitfire strafing a Messerschmitt Bf 109.](assets/spitfire-guncam.mp4#medium)
 
 ## More Than Just a Pretty Face
 
 Before a single Allied boot could hit the sand in France, the War Ministry needed to know where the German Panzer divisions were situated, where the concrete pens housed the U-boats, and where the devastating new V-weapons were being assembled. Bombers would be too slow, and standard fighters lacked the fuel capacity for the round trip. The solution was a mutation of Reginald Mitchell’s design, the Photo-Reconnaissance (PR) Spitfire. Engineers removed the heavy machine guns, protective armour plating, and radios. Every ounce of saved weight was traded for high-powered camera suites and an extra 100 gallons of aviation fuel. Finally, the airframe was painted in a matte, low-visibility, sky-blue-grey camouflage, also known as 'PR Blue'.
 
-![Supermarine Spitfire PR Mk.XI in formation (G-MKXI / PL965 / R and G-PRXI / PL983 / L). Source: AirOnline.](assets/spitfire-pr-blue.jpg#medium)
+![Supermarine Spitfire PR Mk.XI in formation (G-MKXI / PL965 / R and G-PRXI / PL983 / L). Source: AirOnline.](assets/spitfire-pr-blue.webp#medium)
 
 These heavily modified Spitfires could climb past 40,000 feet, where the air was very thin and temperatures plummeted to -65°C. Up there, it was untouchable, flying higher and faster than German interceptors could effectively climb or anti-aircraft guns could track. They brought back miles of film that mapped the concrete labyrinth of the Atlantic Wall, exposed the secret V-2 rocket facilities at Peenemünde, and guided heavy bomber streams over the Ruhr.
 
@@ -26,7 +26,7 @@ When the prototype of the Spitfire flew for the first time in 1936, its aerodyna
 
 First, it integrated the Rolls-Royce Merlin, a liquid-cooled, 27-liter V12. Its highly efficient centrifugal supercharger maximized volumetric efficiency, delivering unprecedented climb rates and scaling beyond 2,000 HP in later two-stage, intercooled variants.
 
-![The 27-liter V12 Rolls-Royce Merlin engine.](assets/spitfire-merlin-engine.jpg#medium)
+![The 27-liter V12 Rolls-Royce Merlin engine.](assets/spitfire-merlin-engine.webp#medium)
 
 Second, it utilized flush-riveted, duralumin semi-monocoque construction. Instead of relying on a heavy internal truss, the stressed-skin architecture distributed aerodynamic loads directly across the exterior shell. This minimized weight while yielding torsional rigidity for high-G maneuvering.
 
@@ -44,9 +44,9 @@ To accommodate this, Chief Designer R.J. Mitchell needed a wing thin enough to m
 
 A bit of theory. When an aircraft generates lift, high-pressure air from beneath the wing curls around the wingtips into the lower-pressure area above, creating trailing vortices. These vortices induce a downward velocity to the airflow over the wing, known as downwash ($w$). Downwash tilts the effective relative wind downward, which tilts the total aerodynamic lift vector slightly backward. This rearward component of the lift vector is induced drag ($D_i$).
 
-![Induced drag vector diagram showing lift L<sub>0</sub> perpendicular to the effective angle resolved into lift L perpendicular to the incident flow V<sub>0</sub> and induced drag D<sub>i</sub> parallel to V<sub>0</sub>.[^2]](assets/spitfire-induced-drag-diagram.jpg#medium)
+![Induced drag vector diagram showing lift L<sub>0</sub> perpendicular to the effective angle resolved into lift L perpendicular to the incident flow V<sub>0</sub> and induced drag D<sub>i</sub> parallel to V<sub>0</sub>.[^2]](assets/spitfire-induced-drag-diagram.webp#medium)
 
-![Downwash from a Cessna Citation pushing a trough into the cloud deck with swirling tip vortices.](assets/spitfire-downwash-cessna.gif#medium)
+![Downwash from a Cessna Citation pushing a trough into the cloud deck with swirling tip vortices.](assets/spitfire-downwash-cessna.webp#medium)
 
 According to Prandtl's Lifting-Line Theory[^1], a wing generates lift by creating a bound vortex with circulation $\Gamma(y)$ across the span. For an untwisted wing (no aerodynamic washout) with an elliptical planform, the circulation distribution naturally forms a perfect ellipse:
 
@@ -78,7 +78,7 @@ By designing a wing with a pure elliptical planform, Shenstone ensured that the 
 
 > [!sidenote] **Some Nuance**: The most optimal condition is an elliptical lift distribution, but an elliptical planform does not necessarily result in a perfect elliptical distribution in real-world flow. Furthermore, there are alternative ways to approach an elliptical lift distribution (such as geometric washout and varying airfoil sections) without having a physically elliptical wing.
 
-![The characteristic elliptical wing planform of the Spitfire.](assets/spitfire-elliptical-wing-view.jpg#medium)
+![The characteristic elliptical wing planform of the Spitfire.](assets/spitfire-elliptical-wing-view.webp#medium)
 
 In reality, to accommodate wing-root fairings and the pointed spinner, the true planform was constructed from two separate ellipses: one defining the leading edge and a different one defining the trailing edge. Despite this compromise, aerodynamic calculations show the Spitfire's Oswald efficiency number was approximately $e = 0.98$ to $0.99$. It was as close to mathematical perfection as a mass-produced wartime machine could get.
 
@@ -88,25 +88,25 @@ The mathematical feature of the pure elliptical wing is also linked to a potenti
 
 When an aircraft pulls its nose up to climb or maneuver tightly, the angle of attack (AoA) increases. If the AoA gets too high, airflow separates from the upper surface of the wing. This is a stall, as the wing stops generating lift.
 
-![Airflow around a wing under low AoA, high AoA, and stalled flow conditions.](assets/spitfire-aoa-stall-diagram.png#medium)
+![Airflow around a wing under low AoA, high AoA, and stalled flow conditions.](assets/spitfire-aoa-stall-diagram.webp#medium)
 
-![Note the disturbed airflow separation above a wing at high angle of attack. Source: GlobalAir.](assets/spitfire-disturbed-airflow.jpg#medium)
+![Note the disturbed airflow separation above a wing at high angle of attack. Source: GlobalAir.](assets/spitfire-disturbed-airflow.webp#medium)
 
 If a wing stalls at the tip first, two problems occur. First is the loss of aileron control as the turbulent air renders the outboard ailerons useless. Second is an asymmetric spin. Because the wing root is set at a higher angle of attack than the tip, the root always stalls first. When the root stalls, the pilot feels a buffeting vibration warning of the impending stall, while the wingtips remain flying at a lower angle of attack. To achieve this, Chief Designer Mitchell incorporated 2.5 degrees of geometric washout into the Spitfire's wing design, so the root was set at an angle of incidence of +2°, while the tip was twisted along its spar to -0.5°.
 
-![Simple visualization of geometric wing washout. Source: Model Aviation.](assets/spitfire-washout-visualisation.jpg#medium)
+![Simple visualization of geometric wing washout. Source: Model Aviation.](assets/spitfire-washout-visualisation.webp#medium)
 
 Another key design technique to make the elliptical wing work was a mathematical manipulation of the wing's thickness-to-chord ratio. Beverley Shenstone specified a thin aerodynamic profile (roughly 13% at the root tapering down to just over 9% at the tip) to minimize parasitic drag. However, the sweeping elliptical planform meant that the actual chord length near the fuselage was exceptionally broad. This root depth provided the physical volume required to anchor the heavy retractable landing gear struts at the deepest part of the wing root. To maximize internal volume, the landing gear was engineered to retract outwards, sweeping up into shallower wells positioned further along the span.
 
 Fitting the eight Browning machine guns alongside their heavy ammunition boxes required a different spatial compromise. Because the elliptical wing aggressively tapered toward the tips, weapons could not be clustered in a single bay. Supermarine engineers solved this by staggering the guns in a tiered arrangement along the spar. The breeches were mounted upright closer to the root where the wing remained deep, and were then canted or laid on their sides progressively further outboard as internal volume shrank.
 
-![The staggered 8-gun Browning machine gun arrangement in the Spitfire wing. Source: Mission 4 Today.](assets/spitfire-browning-machinegun-layout.jpg#medium)
+![The staggered 8-gun Browning machine gun arrangement in the Spitfire wing. Source: Mission 4 Today.](assets/spitfire-browning-machinegun-layout.webp#medium)
 
 ## Manufacturing the Spitfire
 
 While the elliptical wing was brilliant, it was also a production nightmare. Mass-producing weapons of war usually demands straight lines and right angles, but the Spitfire's wing featured complex double-curvature surfaces. To build it, Supermarine engineers had to invent new fabrication methods. The main structural spar was constructed from square-section tubes that telescoped inside one another, allowing the spar to thin out toward the tip while maintaining structural integrity. The aircraft was skinned in 'Alclad' (a duralumin alloy core coated in pure aluminum), with flush-countersunk rivets on forward wing sections to preserve laminar boundary layer airflow.
 
-![A Spitfire assembly line showing double-curvature wing fabrication.](assets/spitfire-assembly-line.jpg#medium)
+![A Spitfire assembly line showing double-curvature wing fabrication.](assets/spitfire-assembly-line.webp#medium)
 
 This complexity meant that in 1940, Spitfires took roughly twice as long to build as Hawker Hurricanes. However, the Spitfire's aerodynamic edge proved entirely worth the effort, as it remained competitive into the jet age.
 
@@ -116,7 +116,7 @@ The most severe combat penalty of the Spitfire's wing was its lack of torsional 
 
 Furthermore, rolling the Spitfire into a 45-degree bank at 400 mph required about 60 lbs of lateral stick force, compared to 40 lbs for the Messerschmitt Bf 109. The Spitfire's control circuit suffered from mechanical stretch, and its stick required a wide lateral travel of $\pm 20$ cm compared to the Bf 109's relatively tight $\pm 10$ cm. In addition, the cramped cockpit of the Bf 109 allowed German pilots to brace their arm against the cockpit wall to leverage their shoulder muscles, whereas the Spitfire pilot's arm was left floating.
 
-![The (relatively) roomy cockpit of the Supermarine Spitfire.](assets/spitfire-cockpit.jpg#medium)
+![The (relatively) roomy cockpit of the Supermarine Spitfire.](assets/spitfire-cockpit.webp#medium)
 
 ![The narrow cockpit layout of the Messerschmitt Bf 109.](assets/bf109-cockpit.jpg#medium)
 

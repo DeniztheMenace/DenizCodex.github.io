@@ -7,7 +7,7 @@
     "year": 1875,
     "author": "Deniz Seyfeli",
     "summary": "De Doelenkade in Hoorn, bij zomer. Oil on panel, 53.4 x 65.3 cm, signed in full and with monogram at the lower right, and dated 1875. Photo taken 23-04-2026.",
-    "image": "assets/Hoorn-Final.jpg",
+    "image": "assets/Hoorn-Final.webp",
     "contentFile": "content/historic-splice/splice-hoorn.json"
   },
   {
@@ -18,7 +18,7 @@
     "year": 1670,
     "author": "Deniz Seyfeli",
     "summary": "Het Muiderslot vanuit het noordoosten. Oil on canvas, 52 x 62 cm. Photo taken 07-02-2026.",
-    "image": "assets/Muiderslot-Final.jpg",
+    "image": "assets/Muiderslot-Final.webp",
     "contentFile": "content/historic-splice/splice-muiderslot.json"
   },
   {
@@ -28,7 +28,7 @@
     "date": "August 7, 2026",
     "author": "Deniz Seyfeli",
     "summary": "An exploration of the Winter War, Simo Häyhä 'The White Death', and the psychological concept of Sisu - extraordinary determination in the face of impossible odds.",
-    "image": "assets/finnish-ski-patrol-lapland.jpg",
+    "image": "assets/finnish-ski-patrol-lapland.webp",
     "readTime": "6 min read",
     "contentFile": "content/thinktank/sisu-the-finnish-spirit.md"
   },
@@ -39,18 +39,19 @@
     "date": "August 8, 2026",
     "author": "Deniz Seyfeli",
     "summary": "An exploration of Gönül, Central Anatolian troubadour philosophy, and the ethics of radical non-retaliation from the steppes.",
-    "image": "assets/anatolian-steppe.jpg",
+    "image": "assets/anatolian-steppe.webp",
     "readTime": "6 min read",
     "contentFile": "content/thinktank/architecture-of-mercy.md"
   },
   {
     "id": "the-nature-of-remembering",
+    "lang": "nl",
     "category": "thinktank",
     "title": "Hoe metallofyten de aard van het herinneren weerspiegelen",
     "date": "November 1, 2026",
     "author": "Deniz Seyfeli",
     "summary": "Een verkenning van de expositie in W139, normatieve herinneringspolitiek en de biochemie van hyperaccumulatoren.",
-    "image": "assets/w139-nature-of-remembering-poster.png",
+    "image": "assets/w139-nature-of-remembering-poster.webp",
     "readTime": "9 min read",
     "contentFile": "content/thinktank/the-nature-of-remembering.md"
   },
@@ -61,18 +62,19 @@
     "date": "August 22, 2026",
     "author": "Deniz Seyfeli",
     "summary": "From Bletchley Park indexers to modern AI transformation, how technology leaders shift from managing data architecture to collective meaning-making.",
-    "image": "assets/vintage-typewriter-code.jpg",
+    "image": "assets/vintage-typewriter-code.webp",
     "readTime": "7 min read",
     "contentFile": "content/stem/the-meaning-maker-redefining-the-cio.md"
   },
   {
     "id": "geschiedenis-draadloze-communicatie",
+    "lang": "nl",
     "category": "stem",
     "title": "De geschiedenis van draadloze communicatie in zes generaties",
     "date": "August 22, 2026",
     "author": "Deniz Seyfeli",
     "summary": "Van autotelefoons tot alles verbonden: een reis door de evolutie van mobiele netwerken",
-    "image": "assets/telecom-tower-sunset.jpg",
+    "image": "assets/telecom-tower-sunset.webp",
     "readTime": "10 min read",
     "contentFile": "content/stem/de-geschiedenis-van-draadloze-communicatie.md"
   },
@@ -83,7 +85,7 @@
     "date": "August 29, 2026",
     "author": "Deniz Seyfeli",
     "summary": "An  exploration of R.J. Mitchell and Beverley Shenstone's aerodynamic masterwork.",
-    "image": "assets/spitfire-duxford.jpg",
+    "image": "assets/spitfire-duxford.webp",
     "readTime": "12 min read",
     "contentFile": "content/stem/the-power-of-the-ellipse-spitfire.md"
   },
@@ -95,7 +97,7 @@
     "author": "Deniz Seyfeli",
     "summary": "The 80's are waiting.",
     "mediaType": "video",
-    "image": "assets/the-80s-are-waiting-poster.jpg",
+    "image": "assets/the-80s-are-waiting-poster.webp",
     "videoSrc": "assets/the-80s-are-waiting.mp4",
     "readTime": "0:34 min clip",
     "contentFile": "content/snippets/the-80s-are-waiting.json"

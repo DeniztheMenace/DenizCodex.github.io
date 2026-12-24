@@ -1,3 +1,5 @@
+import { sizeAttrs, scrollBehavior } from '../lib/media.js';
+
 /**
  * Historic Splice View Renderer
  * Displays high-resolution historic image with subtle, unnumbered hotspots,
@@ -31,6 +33,7 @@ export function renderHistoricSplice(app, article, targetScroll) {
         </div>
         <div class="splice-map-frame">
           <iframe 
+            title="Map of the location"
             id="splice-map-iframe"
             width="100%" 
             height="260" 
@@ -50,7 +53,7 @@ export function renderHistoricSplice(app, article, targetScroll) {
           <!-- Left Column: Visual Media (Sticky) -->
           <div class="splice-media-column">
             <div class="splice-media-inner">
-              <img src="${data.image}" id="splice-image" alt="${article.title}" draggable="false" decoding="async">
+              <img src="${data.image}"${sizeAttrs(data.image)} id="splice-image" alt="${article.title}" draggable="false" decoding="async">
               <div id="hotspots-overlay" class="hotspots-overlay"></div>
             </div>
           </div>
@@ -114,16 +117,27 @@ export function renderHistoricSplice(app, article, targetScroll) {
           dot.style.left = `${anno.x}%`;
           dot.style.top = `${anno.y}%`;
           dot.title = anno.title;
+          dot.tabIndex = 0;
+          dot.setAttribute('role', 'button');
+          dot.setAttribute('aria-label', anno.title);
           overlay.appendChild(dot);
 
           dot.addEventListener('mouseenter', () => activate(anno.id));
           dot.addEventListener('mouseleave', () => deactivate(anno.id));
+          dot.addEventListener('focus', () => activate(anno.id));
+          dot.addEventListener('blur', () => deactivate(anno.id));
+          dot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              dot.click();
+            }
+          });
           dot.addEventListener('click', (e) => {
             e.stopPropagation();
             data.annotations.forEach(a => deactivate(a.id));
             activate(anno.id);
             const card = document.getElementById(`annotation-card-${anno.id}`);
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (card) card.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
           });
         }
 
@@ -204,7 +218,7 @@ export function renderHistoricSplice(app, article, targetScroll) {
     return;
   }
 
-  container.innerHTML = `
+  if (!app.isPrebuilt()) container.innerHTML = `
     <div class="loading-state">
       Restoring archives...
     </div>
@@ -219,7 +233,7 @@ export function renderHistoricSplice(app, article, targetScroll) {
       if (app.contentCache) {
         app.contentCache.set(article.contentFile, data);
       }
-      renderContent(data);
+      if (app.reader.activeArticleId === article.id) renderContent(data);
     })
     .catch(err => {
       console.error(err);

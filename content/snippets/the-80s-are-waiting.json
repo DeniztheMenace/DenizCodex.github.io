@@ -8,13 +8,13 @@
   "media": {
     "type": "video",
     "src": "assets/the-80s-are-waiting.mp4",
-    "poster": "assets/the-80s-are-waiting-poster.jpg",
+    "poster": "assets/the-80s-are-waiting-poster.webp",
     "aspectRatio": "16/9",
     "duration": "0:34",
     "caption": "The 80's are waiting."
   },
   "metadata": {
-    "format": "4K UHD • 0:34 min",
+    "format": "1080p • 0:34 min",
     "time": "Night / Low Light",
     "caption": "The 80's are waiting."
   },

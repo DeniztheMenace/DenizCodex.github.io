@@ -1,4 +1,6 @@
 import { parseMarkdown } from '../markdown.js';
+import { hasMath, loadKatex } from '../lib/katex.js';
+import { scrollBehavior } from '../lib/media.js';
 
 /**
  * Thinktank View Renderer
@@ -11,7 +13,13 @@ export function renderThinkTank(app, article, targetScroll) {
 
   const container = app.reader.pageContentEl;
 
-  const renderContent = (markdown) => {
+  const renderContent = async (markdown) => {
+    if (hasMath(markdown)) {
+      await loadKatex();
+      // The visitor may have opened something else while KaTeX was loading
+      if (app.reader.activeArticleId !== article.id) return;
+    }
+
     const htmlContent = parseMarkdown(markdown);
 
     container.innerHTML = `
@@ -45,12 +53,20 @@ export function renderThinkTank(app, article, targetScroll) {
         const targetId = link.getAttribute('href').replace(/^#/, '');
         const targetEl = document.getElementById(targetId);
         if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
           targetEl.classList.add('footnote-target-highlight');
           setTimeout(() => targetEl.classList.remove('footnote-target-highlight'), 2000);
         }
       });
     });
+
+    // Silent clips play by themselves, unless the visitor prefers less motion
+    if (scrollBehavior() === 'smooth') {
+      container.querySelectorAll('video[data-loop]').forEach(video => {
+        video.removeAttribute('controls');
+        video.play().catch(() => { video.controls = true; });
+      });
+    }
 
     if (window.lucide) {
       window.lucide.createIcons();
@@ -66,7 +82,7 @@ export function renderThinkTank(app, article, targetScroll) {
     return;
   }
 
-  container.innerHTML = `
+  if (!app.isPrebuilt()) container.innerHTML = `
     <div class="loading-state">
       Unrolling manuscript scroll...
     </div>
@@ -81,7 +97,7 @@ export function renderThinkTank(app, article, targetScroll) {
       if (app.contentCache) {
         app.contentCache.set(article.contentFile, markdown);
       }
-      renderContent(markdown);
+      if (app.reader.activeArticleId === article.id) return renderContent(markdown);
     })
     .catch(err => {
       console.error(err);

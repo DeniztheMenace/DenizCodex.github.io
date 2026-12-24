@@ -2,6 +2,8 @@
  * A lightweight, custom Markdown-to-HTML parser designed for the Codex blog.
  * Supports standard formatting, blockquotes, lists, custom footnotes/marginalia, and LaTeX math via KaTeX.
  */
+import { sizeAttrs } from './lib/media.js';
+
 export function parseMarkdown(markdown) {
   if (!markdown) return '';
 
@@ -143,6 +145,13 @@ export function parseMarkdown(markdown) {
 
         const cleanAltAttr = alt.replace(/\[\^[^\]]+\]/g, '').replace(/"/g, '&quot;');
         const parsedCaption = parseInline(alt);
+
+        // Short silent clips (formerly GIFs): ![caption](assets/clip.mp4#medium)
+        if (/\.(mp4|webm)$/i.test(src)) {
+          html += `<figure class="article-figure${sizeClass}"><video src="${src}" class="article-image${sizeClass}" aria-label="${cleanAltAttr}" data-loop muted loop playsinline controls preload="metadata"></video>${alt ? `<figcaption>${parsedCaption}</figcaption>` : ''}</figure>\n`;
+          continue;
+        }
+
         html += `<figure class="article-figure${sizeClass}"><img src="${src}" alt="${cleanAltAttr}" class="article-image${sizeClass}" loading="lazy" decoding="async" />${alt ? `<figcaption>${parsedCaption}</figcaption>` : ''}</figure>\n`;
         continue;
       }
@@ -265,6 +274,10 @@ export function parseMarkdown(markdown) {
 
     return output;
   }
+
+  // Reserve space for media, and load the first image right away
+  html = html.replace(/<(img|video) src="([^"]+)"/g, (tag, name, src) => `${tag}${sizeAttrs(src)}`);
+  html = html.replace(/(<img [^>]*)loading="lazy"/, '$1fetchpriority="high"');
 
   return html;
 }
