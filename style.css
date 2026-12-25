@@ -2899,6 +2899,291 @@ body.espresso-theme .article-sidenote {
 }
 
 /* ==========================================================================
+   PHOTO OF THE MONTH (BUBBLES & VIEWER)
+   ========================================================================== */
+.month-row {
+  list-style: none;
+  display: flex;
+  gap: 1.1rem;
+  margin: 0 0 1.4rem;
+  padding: 6px 4px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.months-section {
+  margin-bottom: 1.6rem;
+}
+
+.months-section .section-header-flex {
+  margin-bottom: 0.8rem;
+}
+
+.months-section .month-row {
+  margin-bottom: 0;
+}
+
+.month-row::-webkit-scrollbar {
+  display: none;
+}
+
+.month-row li {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.month-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.month-bubble-ring {
+  display: block;
+  padding: 3px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--color-gold);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.month-bubble.seen .month-bubble-ring {
+  box-shadow: inset 0 0 0 1px var(--border-antique);
+}
+
+.month-bubble:hover .month-bubble-ring {
+  transform: scale(1.05);
+  box-shadow: inset 0 0 0 2px var(--color-gold-bright);
+}
+
+.month-bubble img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+}
+
+.month-bubble-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.month-bubble:hover .month-bubble-label {
+  color: var(--color-text);
+}
+
+.month-year-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.month-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 14px 16px 20px;
+  border: none;
+  background: #07080c;
+  color: #f1ebd8;
+  overflow: hidden;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.month-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.month-viewer-backdrop {
+  position: absolute;
+  inset: -60px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(40px) brightness(0.32);
+}
+
+.month-viewer-top,
+.month-viewer-figure {
+  position: relative;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+}
+
+.month-viewer-bars {
+  display: flex;
+  gap: 4px;
+}
+
+.month-viewer-bars span {
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.month-viewer-bars .done {
+  background: #e5c889;
+}
+
+.month-viewer-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.month-viewer-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 1rem;
+  color: #f1ebd8;
+}
+
+.month-viewer-title span {
+  margin-right: 8px;
+  color: #e5c889;
+}
+
+.month-viewer-close {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  padding: 10px;
+  margin-right: -10px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+}
+
+.month-viewer-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.month-viewer-figure {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.month-viewer-photo {
+  min-height: 0;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  animation: fadeIn 0.25s ease;
+}
+
+.month-viewer-caption {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 3.4rem;
+  text-align: center;
+  color: #f1ebd8;
+  font-style: normal;
+}
+
+.month-viewer-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: #e5c889;
+}
+
+.month-viewer-place svg {
+  width: 13px;
+  height: 13px;
+}
+
+.month-viewer-text {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* Each half of the screen is a button, so tapping beside the photo works too */
+.month-viewer-nav {
+  position: absolute;
+  top: 80px;
+  bottom: 0;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: none;
+  border: none;
+  color: #f1ebd8;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.month-viewer-nav.prev {
+  left: 0;
+}
+
+.month-viewer-nav.next {
+  right: 0;
+  justify-content: flex-end;
+}
+
+.month-viewer-nav:disabled {
+  visibility: hidden;
+}
+
+.month-viewer-nav:focus-visible {
+  outline-offset: -4px;
+}
+
+.month-viewer-nav svg {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(7, 8, 12, 0.6);
+}
+
+.month-viewer-nav:hover svg {
+  background: rgba(7, 8, 12, 0.85);
+}
+
+/* Touch screens swipe or tap, so arrows would only cover the photo */
+@media (hover: none) {
+  .month-viewer-nav svg {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    SNIPPETS LIGHTBOX MODAL
    ========================================================================== */
 

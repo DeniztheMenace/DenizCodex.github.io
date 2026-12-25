@@ -1,5 +1,6 @@
 import { articleUrl, categoryUrl } from '../lib/routes.js';
 import { sizeAttrs, cardSrc } from '../lib/media.js';
+import { monthRowsByYear, bindMonthRows } from './months.js';
 
 /**
  * Snippets View Renderer
@@ -274,6 +275,8 @@ export function renderSnippetsCategory(app, category, catArticles) {
           </p>
         </header>
 
+        ${monthRowsByYear(app.months)}
+
         <!-- Media Filter Bar -->
         <div class="snippets-filter-bar">
           <button class="snippet-filter-btn ${currentFilter === 'all' ? 'active' : ''}" data-filter="all">
@@ -296,6 +299,8 @@ export function renderSnippetsCategory(app, category, catArticles) {
         </div>
       </div>
     `;
+
+    bindMonthRows(container, app.months);
 
     // Attach click listeners to cards to open Lightbox
     container.querySelectorAll('.snippet-card').forEach(card => {

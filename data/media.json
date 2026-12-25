@@ -244,5 +244,65 @@
   "assets/wireless-6g-future.webp": {
     "w": 560,
     "h": 474
+  },
+  "assets/months/2026-11.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/months/2026-11-thumb.webp",
+    "hash": "f0cbe33e666c"
+  },
+  "assets/months/2026-10.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/months/2026-10-thumb.webp",
+    "hash": "93970d9edb7a"
+  },
+  "assets/months/2026-09.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/months/2026-09-thumb.webp",
+    "hash": "38661418b5f0"
+  },
+  "assets/months/2026-08.webp": {
+    "w": 1600,
+    "h": 1204,
+    "card": "assets/months/2026-08-thumb.webp",
+    "hash": "073e9215d90d"
+  },
+  "assets/months/2026-07.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/months/2026-07-thumb.webp",
+    "hash": "16a0aefc9f25"
+  },
+  "assets/months/2026-06.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/months/2026-06-thumb.webp",
+    "hash": "031a9843e194"
+  },
+  "assets/months/2026-05.webp": {
+    "w": 1600,
+    "h": 1200,
+    "card": "assets/months/2026-05-thumb.webp",
+    "hash": "81aea0938be5"
+  },
+  "assets/months/2026-04.webp": {
+    "w": 1600,
+    "h": 1204,
+    "card": "assets/months/2026-04-thumb.webp",
+    "hash": "a92ce93c2971"
+  },
+  "assets/months/2026-03.webp": {
+    "w": 1600,
+    "h": 1204,
+    "card": "assets/months/2026-03-thumb.webp",
+    "hash": "dfcf90a32916"
+  },
+  "assets/months/2026-02.webp": {
+    "w": 1200,
+    "h": 1600,
+    "card": "assets/months/2026-02-thumb.webp",
+    "hash": "7e3314ff1ded"
   }
 }

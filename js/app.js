@@ -6,6 +6,7 @@ import { Reader } from './components/reader.js';
 import { renderThinkTank } from './views/thinktank.js';
 import { renderHistoricSplice } from './views/historicSplice.js';
 import { renderSnippetsCategory, renderSnippet, openSnippetLightbox } from './views/snippets.js';
+import { prepareMonths, monthRow, bindMonthRows } from './views/months.js';
 
 /**
  * Helper to render an article card consistently across landing, category, and search views
@@ -68,6 +69,7 @@ class CodexApp {
   constructor() {
     this.categories = [];
     this.articles = [];
+    this.months = [];
     this.contentCache = new Map();
 
     // Core Layout Components
@@ -81,10 +83,11 @@ class CodexApp {
 
   async init() {
     try {
-      const [categoriesRes, articlesRes, mediaRes] = await Promise.all([
+      const [categoriesRes, articlesRes, mediaRes, monthsRes] = await Promise.all([
         fetch('data/categories.json'),
         fetch('data/articles.json'),
-        fetch('data/media.json').catch(() => null)
+        fetch('data/media.json').catch(() => null),
+        fetch('data/months.json').catch(() => null)
       ]);
 
       if (!categoriesRes.ok || !articlesRes.ok) {
@@ -95,6 +98,7 @@ class CodexApp {
       this.articles = await articlesRes.json();
       // Sizes only prevent layout shifts, so the site still works without them
       if (mediaRes && mediaRes.ok) setMedia(await mediaRes.json());
+      if (monthsRes && monthsRes.ok) this.months = prepareMonths(await monthsRes.json());
 
       window.addEventListener('popstate', () => this.handleRoute());
       document.addEventListener('click', (e) => this.handleLinkClick(e));
@@ -274,8 +278,26 @@ class CodexApp {
       `;
     });
 
-    // 4. Inject homepage DOM
+    // 4. Photo of the month: the latest 12, older years are on the Snippets page
+    const monthsHtml = this.months.length === 0 ? '' : `
+      <section class="landing-section months-section fade-in">
+        <div class="section-header-flex">
+          <h2 class="section-title"><i data-lucide="camera"></i> Month by Photo</h2>
+          ${this.months.length > 12 ? `
+            <a href="${categoryUrl('snippets')}" class="section-header-link">
+              <span>All Years</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          ` : ''}
+        </div>
+        ${monthRow(this.months.slice(0, 12))}
+      </section>
+    `;
+
+    // 5. Inject homepage DOM
     container.innerHTML = `
+      ${monthsHtml}
+
       <section class="landing-section fade-in">
         <div class="section-header-flex">
           <h2 class="section-title"><i data-lucide="clock"></i> Latest Activity</h2>
@@ -296,6 +318,8 @@ class CodexApp {
         </div>
       </section>
     `;
+
+    bindMonthRows(container, this.months);
 
     // Attach click listeners to snippets stream cards to open Lightbox
     container.querySelectorAll('.snippet-stream-card').forEach(card => {

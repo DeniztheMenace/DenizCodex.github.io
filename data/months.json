@@ -1,0 +1,12 @@
+[
+  {"month": "2026-11", "place": "Highlands", "caption": "Hiken door Glencoe", "focus": [0.5, 0.6], "zoom": 1.1},
+  {"month": "2026-10", "place": "Fabrique des Lumières", "caption": "Jimmy Nelson", "focus": [0.556, 0.375], "zoom": 1.7},
+  {"month": "2026-09", "place": "Melkweg", "caption": "Poets of the Fall, jubileumconcert Carnival of Rust", "focus": [0.5, 0.67], "zoom": 2},
+  {"month": "2026-08", "place": "IJsselmeerdijk", "caption": "Fietsen op een warme augustusdag", "focus": [0.55, 0.7], "zoom": 1.3},
+  {"month": "2026-07", "place": "Lanzarote", "caption": "Landschap van Timanfaya", "focus": [0.5, 0.52], "zoom": 1.6},
+  {"month": "2026-06", "place": "IWM Duxford", "caption": "Spitfire in de hangar", "focus": [0.7, 0.567], "zoom": 1.7},
+  {"month": "2026-05", "place": "Westerdijk", "caption": "Rit op een warme meiavond", "focus": [0.42, 0.68], "zoom": 1.2},
+  {"month": "2026-04", "place": "Stompetoren", "caption": "Fietsen door Stompetoren", "focus": [0.625, 0.45], "zoom": 1.1},
+  {"month": "2026-03", "place": "Marken", "caption": "Paard van Marken", "focus": [0.745, 0.556], "zoom": 2.6},
+  {"month": "2026-02", "place": "Kröller-Müller Museum", "caption": "Vu sur Cère (Cantal), Paul Signac", "focus": [0.53, 0.54], "zoom": 1.8}
+]
