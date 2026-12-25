@@ -233,7 +233,7 @@ class CodexApp {
       }).join('');
 
       snippetsStreamHtml = `
-        <section class="landing-section fade-in" style="margin-top: 3.5rem;">
+        <section class="landing-section fade-in">
           <div class="section-header-flex">
             <h2 class="section-title"><i data-lucide="film"></i> Moments & Snippets</h2>
             <a href="${categoryUrl('snippets')}" class="section-header-link">
@@ -250,73 +250,38 @@ class CodexApp {
       `;
     }
 
-    // 3. Compile Explore Chapters (Streamlined Compact Codex Volumes)
-    const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-    let chaptersHtml = '';
-    this.categories.forEach((cat, idx) => {
-      const catArticles = this.articles.filter(a => a.category === cat.id);
-      const catArticleCount = catArticles.length;
-      const vol = romanNumerals[idx] || (idx + 1);
-
-      chaptersHtml += `
-        <a class="chapter-card-compact" href="${categoryUrl(cat.id)}">
-          <div class="chapter-compact-icon">
-            <i data-lucide="${cat.icon || 'book-open'}"></i>
-          </div>
-          <div class="chapter-compact-content">
-            <div class="chapter-compact-meta">
-              <span class="chapter-volume-tag">Vol. ${vol}</span>
-              <span class="chapter-compact-count">${catArticleCount} ${catArticleCount === 1 ? 'entry' : 'entries'}</span>
-            </div>
-            <h3 class="chapter-compact-title">${cat.name}</h3>
-            <p class="chapter-compact-desc">${cat.description}</p>
-          </div>
-          <div class="chapter-compact-arrow">
-            <i data-lucide="arrow-right"></i>
-          </div>
-        </a>
-      `;
-    });
-
-    // 4. Photo of the month: the latest 12, older years are on the Snippets page
+    // 3. Photo of the month: the latest 12, older years are on the Snippets page
     const monthsHtml = this.months.length === 0 ? '' : `
       <section class="landing-section months-section fade-in">
         <div class="section-header-flex">
           <h2 class="section-title"><i data-lucide="camera"></i> Month by Photo</h2>
-          ${this.months.length > 12 ? `
-            <a href="${categoryUrl('snippets')}" class="section-header-link">
-              <span>All Years</span>
-              <i data-lucide="arrow-right"></i>
-            </a>
-          ` : ''}
         </div>
         ${monthRow(this.months.slice(0, 12))}
+        ${this.months.length > 12 ? `
+          <a href="${categoryUrl('snippets')}" class="section-header-link">
+            <span>All Years</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        ` : ''}
       </section>
     `;
 
-    // 5. Inject homepage DOM
+    // 4. Inject homepage DOM
     container.innerHTML = `
-      ${monthsHtml}
-
-      <section class="landing-section fade-in">
-        <div class="section-header-flex">
-          <h2 class="section-title"><i data-lucide="clock"></i> Latest Activity</h2>
+      <div class="landing-layout">
+        ${monthsHtml}
+        <div class="landing-main">
+          <section class="landing-section fade-in">
+            <div class="section-header-flex">
+              <h2 class="section-title"><i data-lucide="clock"></i> Latest Activity</h2>
+            </div>
+            <div class="activity-grid">
+              ${activityHtml}
+            </div>
+          </section>
+          ${snippetsStreamHtml}
         </div>
-        <div class="activity-grid">
-          ${activityHtml}
-        </div>
-      </section>
-
-      ${snippetsStreamHtml}
-
-      <section class="landing-section fade-in" style="margin-top: 3.5rem;">
-        <div class="section-header-flex">
-          <h2 class="section-title"><i data-lucide="library"></i> Explore Chapters</h2>
-        </div>
-        <div class="chapters-grid">
-          ${chaptersHtml}
-        </div>
-      </section>
+      </div>
     `;
 
     bindMonthRows(container, this.months);

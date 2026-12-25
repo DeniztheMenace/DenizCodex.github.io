@@ -169,10 +169,11 @@ body {
   width: 100%;
   height: 100%;
   padding: 0 2.5rem;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  /* Equal side columns keep the menu in the exact middle */
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 /* Branding */
@@ -229,6 +230,7 @@ body {
   display: flex;
   align-items: center;
   height: 100%;
+  margin: 0;
 }
 
 .header-nav a {
@@ -243,7 +245,9 @@ body {
   align-items: center;
   height: 100%;
   padding: 0 4px;
+  border-top: 3px solid transparent; /* Balances the underline, so the text stays centred */
   border-bottom: 3px solid transparent;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -256,6 +260,7 @@ body {
 
 /* Utilities Block */
 .header-utilities {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -830,7 +835,7 @@ body.espresso-theme .font-btn {
   width: 100%;
   max-width: var(--max-width);
   padding: 0 2.5rem;
-  margin: 2rem auto;
+  margin: 0.6rem auto 2rem;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
@@ -842,7 +847,7 @@ body.espresso-theme .font-btn {
   border: none;
   box-shadow: none;
   border-radius: 6px;
-  padding: 2.5rem 3rem;
+  padding: 1.5rem 3rem 2.5rem;
   position: relative;
   flex-grow: 1;
   display: flex;
@@ -1231,7 +1236,7 @@ hr.codex-divider::after {
 }
 
 /* ==========================================================================
-   LANDING PAGE: LATEST ACTIVITY & CHAPTERS EXPLORE
+   LANDING PAGE: LATEST ACTIVITY
    ========================================================================== */
 .landing-section {
   margin-bottom: 3rem;
@@ -1243,7 +1248,7 @@ hr.codex-divider::after {
   align-items: center;
   border-bottom: 1px solid var(--border-antique);
   padding-bottom: 10px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.1rem;
 }
 
 .section-title {
@@ -1447,154 +1452,6 @@ hr.codex-divider::after {
 .activity-card:hover .card-arrow-icon {
   transform: translateX(4px);
   color: #0c0f17;
-}
-
-/* Category cards list */
-.chapters-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-}
-
-.chapter-card-compact {
-  background: var(--bg-card);
-  border: 1px solid var(--border-antique);
-  border-radius: 8px;
-  padding: 1.15rem 1.3rem;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  box-shadow: 2px 2px 10px var(--shadow-color);
-  position: relative;
-  overflow: hidden;
-}
-
-.chapter-card-compact::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--color-gold);
-  opacity: 0.6;
-  transition: width 0.25s ease, opacity 0.25s ease;
-}
-
-.chapter-card-compact:hover {
-  border-color: var(--color-gold);
-  background: rgba(197, 160, 89, 0.1);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px var(--shadow-color);
-}
-
-.chapter-card-compact:hover::before {
-  width: 6px;
-  opacity: 1;
-  background: var(--color-gold-bright);
-}
-
-.chapter-compact-icon {
-  width: 42px;
-  height: 42px;
-  background: rgba(197, 160, 89, 0.12);
-  border: 1px solid var(--border-antique);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-gold);
-  flex-shrink: 0;
-  transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.chapter-compact-icon i {
-  width: 20px;
-  height: 20px;
-}
-
-.chapter-card-compact:hover .chapter-compact-icon {
-  transform: scale(1.08);
-  color: var(--color-gold-bright);
-  border-color: var(--color-gold);
-}
-
-.chapter-compact-content {
-  flex-grow: 1;
-  min-width: 0;
-}
-
-.chapter-compact-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 3px;
-}
-
-.chapter-volume-tag {
-  font-family: var(--font-title);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--color-gold);
-}
-
-.chapter-compact-count {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  background: rgba(128, 128, 128, 0.12);
-  padding: 1px 6px;
-  border-radius: 8px;
-}
-
-.chapter-compact-title {
-  font-family: var(--font-title);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  margin-bottom: 3px;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chapter-card-compact:hover .chapter-compact-title {
-  color: var(--color-accent-hover, var(--color-accent));
-}
-
-.chapter-compact-desc {
-  font-family: var(--font-body);
-  font-size: 0.84rem;
-  color: var(--color-text-muted);
-  margin-bottom: 0;
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chapter-compact-arrow {
-  color: var(--color-gold);
-  opacity: 0.45;
-  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
-  flex-shrink: 0;
-}
-
-.chapter-compact-arrow i {
-  width: 16px;
-  height: 16px;
-}
-
-.chapter-card-compact:hover .chapter-compact-arrow {
-  opacity: 1;
-  transform: translateX(4px);
-  color: var(--color-gold-bright);
 }
 
 /* ==========================================================================
@@ -2279,9 +2136,30 @@ body.espresso-theme .article-sidenote {
 /* ==========================================================================
    RESPONSIVE DESIGN (MEDIA QUERIES)
    ========================================================================== */
-@media (max-width: 1280px) {
-  .chapters-grid {
-    grid-template-columns: repeat(2, 1fr);
+/* The search field folds into its button, which leaves room for a centred menu */
+@media (max-width: 1240px) {
+  .desktop-search {
+    display: none !important;
+  }
+
+  .mobile-search-btn {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header-inner {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .header-nav ul {
+    gap: 1rem;
+  }
+
+  .header-nav a {
+    font-size: 13px;
+    letter-spacing: 0.5px;
   }
 }
 
@@ -2291,11 +2169,7 @@ body.espresso-theme .article-sidenote {
   }
 
   #codex-page {
-    padding: 2.5rem 2.5rem;
-  }
-
-  .chapters-grid {
-    grid-template-columns: repeat(2, 1fr);
+    padding: 1.5rem 2.5rem 2.5rem;
   }
 
   .splice-container {
@@ -2316,20 +2190,14 @@ body.espresso-theme .article-sidenote {
   }
 
   .header-inner {
+    display: flex;
+    justify-content: space-between;
     padding: 0 1rem;
     gap: 0.5rem;
   }
 
   .header-nav {
     display: none !important;
-  }
-
-  .desktop-search {
-    display: none !important;
-  }
-
-  .mobile-search-btn {
-    display: flex !important;
   }
 
   /* Anchor panels to the header so they stay inside the screen */
@@ -2349,10 +2217,6 @@ body.espresso-theme .article-sidenote {
 
   .mobile-menu-btn {
     display: flex !important;
-  }
-
-  .chapters-grid {
-    grid-template-columns: 1fr;
   }
 
   .activity-grid {
@@ -2912,7 +2776,14 @@ body.espresso-theme .article-sidenote {
 }
 
 .months-section {
+  position: relative;
   margin-bottom: 1.6rem;
+}
+
+.months-section .section-header-link {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .months-section .section-header-flex {
@@ -2978,6 +2849,44 @@ body.espresso-theme .article-sidenote {
 
 .month-bubble:hover .month-bubble-label {
   color: var(--color-text);
+}
+
+@media (min-width: 1025px) {
+  .landing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+  }
+
+  .landing-main {
+    grid-area: 1 / 1;
+  }
+
+  .landing-main .activity-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .months-section {
+    grid-area: 1 / 2;
+  }
+
+  .months-section .month-row {
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .months-section .month-bubble {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .months-section .section-header-link {
+    position: static;
+    margin-top: 1rem;
+  }
 }
 
 .month-year-title {
@@ -3739,9 +3648,6 @@ body.lightbox-open {
     padding: 0;
   }
 
-  .chapter-card {
-    padding: 1.2rem;
-  }
 
   .splice-annotation {
     padding: 1rem;
@@ -3795,7 +3701,6 @@ body.lightbox-open {
    LINK CARDS, KEYBOARD FOCUS & REDUCED MOTION
    ========================================================================== */
 a.activity-card,
-a.chapter-card-compact,
 a.snippet-stream-card,
 .snippet-card-title a {
   color: inherit;
